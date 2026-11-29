@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Athlete Blueprint · TSC Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F7F3EA;--ink:#28241D;--green:#1F3B2E;--green-deep:#152A20;--brass:#A8824F;--brass-soft:#D9C6A3;--white:#FFFDF8;--line:rgba(40,36,29,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Fraunces',serif;font-weight:500}
+.top{background:var(--green-deep);color:var(--cream);padding:44px 16px 76px;text-align:center;position:relative}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-soft);font-weight:600;margin-bottom:14px}
+.top h1{font-size:clamp(26px,5vw,40px);line-height:1.15;max-width:640px;margin:0 auto 12px}
+.top h1 em{color:var(--brass);font-style:italic}
+.top p{max-width:520px;margin:0 auto;color:rgba(247,243,234,.75)}
+.lang{position:absolute;top:14px;right:16px;font-size:13px}
+.lang a{color:var(--brass-soft);text-decoration:none;margin-left:10px}.lang a.on{color:var(--cream);font-weight:600}
+.wrap{max-width:640px;margin:-36px auto 48px;padding:0 16px;position:relative;z-index:1}
+form,.done{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px 22px;box-shadow:0 20px 50px -20px rgba(21,42,32,.25)}
+fieldset{border:0;margin-bottom:22px;min-width:0}
+legend,label.q{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
+input[type=text],input[type=email],input[type=number],select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:var(--cream);color:var(--ink)}
+.field{margin-bottom:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--cream)}
+.opt input{margin-top:4px;accent-color:var(--green)}
+.opt:has(input:checked){border-color:var(--green);background:#eef1ea}
+.btn{display:block;width:100%;background:var(--green);color:var(--cream);border:0;border-radius:999px;padding:16px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.note{font-size:13px;color:rgba(40,36,29,.65);margin-top:12px;text-align:center}
+.done{display:none;text-align:center}.done h2{font-size:26px;margin-bottom:10px;color:var(--green)}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="lang"><a href="?lang=en" data-l="en">EN</a><a href="?lang=es" data-l="es">ES</a></div>
+<div class="eyebrow">TSC Athlete Blueprint</div>
+<h1 data-t="h1">Let's build <em>your athlete's</em> plan</h1>
+<p data-t="sub">6 quick questions. Your personalised 6-week plan arrives by email within 24 hours.</p>
+</header>
+<div class="wrap">
+<form id="f" name="blueprint-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="blueprint-intake">
+<input type="hidden" name="lang" id="lang">
+<p hidden><label>Leave empty <input name="bot-field"></label></p>
+
+<fieldset><legend data-t="q1">1. About your athlete</legend>
+<div class="row">
+<div class="field"><input type="text" name="athlete_name" required maxlength="40" data-ph="ph_name" placeholder="Athlete's first name"></div>
+<div class="field"><input type="number" name="age" required min="8" max="18" data-ph="ph_age" placeholder="Age (8-18)"></div>
+</div>
+<div class="field"><input type="email" name="email" required data-ph="ph_email" placeholder="Your email (we send the plan here)"></div>
+</fieldset>
+
+<fieldset><legend data-t="q2">2. Sport</legend>
+<label class="opt"><input type="radio" name="sport" value="tennis" required><span data-t="s_t">Tennis</span></label>
+<label class="opt"><input type="radio" name="sport" value="soccer"><span data-t="s_s">Soccer</span></label>
+<label class="opt"><input type="radio" name="sport" value="other"><span data-t="s_o">Other sport</span></label>
+</fieldset>
+
+<fieldset><legend data-t="q3">3. What holds them back most in competition?</legend>
+<label class="opt"><input type="radio" name="track" value="nerves" required><span data-t="t_n">Nerves before or during big moments</span></label>
+<label class="opt"><input type="radio" name="track" value="mistakes"><span data-t="t_m">One mistake leads to more (frustration, anger)</span></label>
+<label class="opt"><input type="radio" name="track" value="confidence"><span data-t="t_c">Low confidence, plays it safe</span></label>
+<label class="opt"><input type="radio" name="track" value="motivation"><span data-t="t_p">Motivation or pressure (doesn't enjoy it like before)</span></label>
+</fieldset>
+
+<fieldset><legend data-t="q4">4. Physical priority</legend>
+<label class="opt"><input type="radio" name="focus" value="speed" required><span data-t="f_s">Speed and explosiveness</span></label>
+<label class="opt"><input type="radio" name="focus" value="strength"><span data-t="f_f">Strength and a more robust body</span></label>
+<label class="opt"><input type="radio" name="focus" value="endurance"><span data-t="f_e">Endurance and recovery</span></label>
+</fieldset>
+
+<fieldset><legend data-t="q5">5. Extra sessions per week (35-40 min, on top of club training)</legend>
+<label class="opt"><input type="radio" name="days" value="2" required><span data-t="d2">2 days</span></label>
+<label class="opt"><input type="radio" name="days" value="3"><span data-t="d3">3 days</span></label>
+</fieldset>
+
+<fieldset><legend data-t="q6">6. Anything we should know?</legend>
+<label class="opt"><input type="checkbox" name="growing" value="yes"><span data-t="g">They're growing fast right now</span></label>
+<label class="opt"><input type="checkbox" name="pain" value="yes"><span data-t="p">They have pain or an injury</span></label>
+</fieldset>
+
+<button class="btn" type="submit" data-t="btn">Create my plan</button>
+<p class="note" data-t="note">The plan is general performance coaching, not medical or psychological treatment.</p>
+</form>
+<div class="done" id="done"><h2 data-t="ok_h">Got it!</h2><p data-t="ok_p">Our coaches are building the plan. It arrives in your inbox within 24 hours. Check Promotions or Spam if you don't see it.</p></div>
+</div>
+<script>
+const T={h1:"Creemos el plan de <em>tu hijo/a</em>",sub:"6 preguntas rápidas. Tu plan personalizado de 6 semanas te llega por email en menos de 24 horas.",
+q1:"1. Sobre tu hijo/a",ph_name:"Nombre del atleta",ph_age:"Edad (8-18)",ph_email:"Tu email (aquí te mandamos el plan)",
+q2:"2. Deporte",s_t:"Tenis",s_s:"Fútbol",s_o:"Otro deporte",
+q3:"3. ¿Qué es lo que más le frena al competir?",t_n:"Los nervios antes o durante los momentos importantes",t_m:"Un error le lleva a otro (frustración, enfado)",t_c:"Poca confianza, juega a no fallar",t_p:"Motivación o presión (ya no disfruta como antes)",
+q4:"4. Prioridad física",f_s:"Velocidad y explosividad",f_f:"Fuerza y un cuerpo más resistente",f_e:"Resistencia y recuperación",
+q5:"5. Sesiones extra por semana (35-40 min, además de los entrenos del club)",d2:"2 días",d3:"3 días",
+q6:"6. ¿Algo que debamos saber?",g:"Está creciendo rápido ahora mismo",p:"Tiene dolor o una lesión",
+btn:"Crear mi plan",note:"El plan es entrenamiento de rendimiento, no un tratamiento médico ni psicológico.",
+ok_h:"¡Recibido!",ok_p:"Nuestros coaches están preparando el plan. Te llega por email en menos de 24 horas. Si no lo ves, mira en Promociones o Spam."};
+const q=new URLSearchParams(location.search);const lang=q.get('lang')==='es'?'es':'en';
+document.documentElement.lang=lang;document.getElementById('lang').value=lang;
+document.querySelectorAll('.lang a').forEach(a=>{a.classList.toggle('on',a.dataset.l===lang);const u=new URLSearchParams(location.search);u.set('lang',a.dataset.l);a.href='?'+u.toString();});
+if(lang==='es'){document.querySelectorAll('[data-t]').forEach(el=>{if(T[el.dataset.t])el.innerHTML=T[el.dataset.t];});
+ document.querySelectorAll('[data-ph]').forEach(el=>{if(T[el.dataset.ph])el.placeholder=T[el.dataset.ph];});}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();const f=e.target;
+ const body=new URLSearchParams(new FormData(f)).toString();
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).finally(function(){f.style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);});});
+</script>
+</body>
+</html>
