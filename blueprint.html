@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TSC Athlete Blueprint | 6-week mind + body plan</title>
-<meta name="description" content="A 6-week mind and body plan built around your athlete's age, sport and main challenge. $59, one payment.">
+<meta name="description" content="A 6-week mind and body plan built around your athlete's age, sport and main challenge. $79, one payment.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,15 +48,16 @@
 </div></header>
 <main class="container narrow" style="padding:0 16px 60px">
 <div class="buy">
-  <div class="p">$59<small data-t="once">one payment · no subscription</small></div>
+  <div class="p">$79<small data-t="once">one payment · no subscription</small></div>
   <ul>
     <li data-t="i1">Daily 5-minute mental routine for their main challenge (nerves, mistakes, confidence or motivation)</li>
     <li data-t="i2">2-3 physical sessions a week, set for their age (8-11, 12-14 or 15-18)</li>
     <li data-t="i3">A focus block for speed, strength or endurance</li>
     <li data-t="i4">Parent guide: what to say in the 7 hardest moments</li>
     <li data-t="i5">Week-3 check-in: a coach reviews progress and adjusts the plan</li>
+    <li data-t="i6"><strong>The $79 is credited in full</strong> if you move on to a monthly coaching pack</li>
   </ul>
-  <a class="btn" id="pay" href="BLUEPRINT_WISE_LINK" target="_blank" rel="noopener" data-t="btn">Get the Blueprint · $59</a>
+  <a class="btn" id="pay" href="BLUEPRINT_WISE_LINK" target="_blank" rel="noopener" data-t="btn">Get the Blueprint · $79</a>
   <p class="fine" data-t="fine">Secure payment by card or bank transfer through Wise. Founding families also get the exercise videos and guided audios as soon as they are released, at no extra cost.</p>
 </div>
 <div class="after" id="after">
@@ -66,7 +67,7 @@
 </div>
 <h2 style="font-size:28px;margin:6px 0 14px" data-t="how_h">How it works</h2>
 <div class="how">
-  <div><b data-t="h1t">1. Pay</b><span data-t="h1d">$59, once.</span></div>
+  <div><b data-t="h1t">1. Pay</b><span data-t="h1d">$79, once.</span></div>
   <div><b data-t="h2t">2. Tell us about them</b><span data-t="h2d">6 questions: age, sport, main challenge, physical priority.</span></div>
   <div><b data-t="h3t">3. Get the plan</b><span data-t="h3d">Your personalised PDF by email within 24 hours.</span></div>
 </div>
@@ -82,10 +83,10 @@
 var T={badge:"Familias fundadoras",h1:"Un plan de 6 semanas hecho para <em>tu</em> hijo/a.",sub:"Mente y cuerpo juntos. Según su edad, su deporte y lo que más le frena.",
 once:"un solo pago · sin suscripción",i1:"Rutina mental diaria de 5 minutos para lo que más le cuesta (nervios, errores, confianza o motivación)",
 i2:"2-3 sesiones físicas por semana, adaptadas a su edad (8-11, 12-14 o 15-18)",i3:"Un bloque de foco: velocidad, fuerza o resistencia",
-i4:"Guía para padres: qué decir en los 7 momentos más difíciles",i5:"Revisión en la semana 3: un coach mira su progreso y ajusta el plan",
-btn:"Quiero el Blueprint · $59",fine:"Pago seguro con tarjeta o transferencia a través de Wise. Las familias fundadoras reciben también los vídeos de ejercicios y los audios guiados en cuanto salgan, sin coste extra.",
+i4:"Guía para padres: qué decir en los 7 momentos más difíciles",i5:"Revisión en la semana 3: un coach mira su progreso y ajusta el plan",i6:"<strong>Te descontamos los $79</strong> si después pasas a un pack mensual de seguimiento",
+btn:"Quiero el Blueprint · $79",fine:"Pago seguro con tarjeta o transferencia a través de Wise. Las familias fundadoras reciben también los vídeos de ejercicios y los audios guiados en cuanto salgan, sin coste extra.",
 a_h:"¿Ya has pagado? Último paso.",a_p:"Responde 6 preguntas rápidas sobre tu hijo/a. Su plan personalizado te llega por email en menos de 24 horas.",a_btn:"Crear su plan",
-how_h:"Cómo funciona",h1t:"1. Pagas",h1d:"$59, una vez.",h2t:"2. Nos cuentas",h2d:"6 preguntas: edad, deporte, lo que más le frena y prioridad física.",
+how_h:"Cómo funciona",h1t:"1. Pagas",h1d:"$79, una vez.",h2t:"2. Nos cuentas",h2d:"6 preguntas: edad, deporte, lo que más le frena y prioridad física.",
 h3t:"3. Recibes el plan",h3d:"Tu PDF personalizado por email en menos de 24 horas.",
 disc:"Es entrenamiento de rendimiento, no un tratamiento médico ni psicológico. Si tu hijo/a tiene dolor o una lesión, consulta con un profesional antes de la parte física.",q:"¿Dudas?"};
 var q=new URLSearchParams(location.search),lang=q.get('lang')==='es'?'es':'en';document.documentElement.lang=lang;
@@ -93,7 +94,7 @@ document.querySelectorAll('.lang a').forEach(function(a){a.classList.toggle('on'
 if(lang==='es')document.querySelectorAll('[data-t]').forEach(function(el){if(T[el.dataset.t])el.innerHTML=T[el.dataset.t];});
 document.getElementById('start').href='/blueprint-start.html?lang='+lang;
 function show(){var a=document.getElementById('after');a.style.display='block';}
-document.getElementById('pay').addEventListener('click',function(){window.fbq&&fbq('track','InitiateCheckout',{value:59,currency:'USD'});setTimeout(show,1500);});
+document.getElementById('pay').addEventListener('click',function(){window.fbq&&fbq('track','InitiateCheckout',{value:79,currency:'USD'});setTimeout(show,1500);});
 if(q.get('paid')==='1')show();
 })();
 </script>
