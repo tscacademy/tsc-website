@@ -209,3 +209,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:18px}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.nav-r{display:flex;align-items:center;gap:14px}
+.lang-sw{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--cream);text-decoration:none;border:1px solid rgba(247,243,234,.35);border-radius:99px;padding:5px 10px}
+.lang-sw:hover{border-color:var(--brass)}
+@media(max-width:420px){.nav .btn{padding:10px 14px;font-size:13px}}

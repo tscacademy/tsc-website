@@ -159,8 +159,12 @@ else:
 open("index.html", "w").write(h)
 
 # sitemap
-urls = [("/", "1.0"), ("/blog/", "0.8"), ("/assessment.html", "0.9"), ("/toolkit.html", "0.7"), ("/warmup.html", "0.6")] + [(f"/blog/{a['slug']}.html", "0.7") for a in ARTS]
+urls = [("/", "1.0"), ("/blog/", "0.8"), ("/assessment.html", "0.9"), ("/es/", "0.9"), ("/es/assessment.html", "0.8"), ("/toolkit.html", "0.7"), ("/warmup.html", "0.6")] + [(f"/blog/{a['slug']}.html", "0.7") for a in ARTS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"  <url><loc>{SITE}{u}</loc><priority>{p}</priority></url>\n" for u, p in urls) + "</urlset>\n"
 open("sitemap.xml", "w").write(sm)
 print(f"built {len(ARTS)} articles")
+
+# Spanish pages are generated from the English ones (keeps the home blog cards in sync)
+import subprocess, sys as _sys
+subprocess.run([_sys.executable, "tools/make_es.py"], check=True)
