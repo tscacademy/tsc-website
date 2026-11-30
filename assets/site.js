@@ -13,7 +13,9 @@
     /* cookie bar */
     if(!consent){
       var bar=document.createElement('div');bar.className='cookie-bar show';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Cookie preferences');
-      bar.innerHTML='We use Meta cookies to measure which posts and ads bring families here. Only set if you accept. <a href="/privacy.html">Privacy</a><div class="acts"><button class="ok" type="button">Accept</button><button type="button">Decline</button></div>';
+      bar.innerHTML=(document.documentElement.lang==='es')
+        ?'Usamos cookies de Meta para saber qué posts y anuncios traen familias. Solo si aceptas. <a href="/privacy.html">Privacidad</a><div class="acts"><button class="ok" type="button">Aceptar</button><button type="button">Rechazar</button></div>'
+        :'We use Meta cookies to measure which posts and ads bring families here. Only set if you accept. <a href="/privacy.html">Privacy</a><div class="acts"><button class="ok" type="button">Accept</button><button type="button">Decline</button></div>';
       document.body.appendChild(bar);
       var bs=bar.querySelectorAll('button');
       function choose(v){try{localStorage.setItem('tsc_cookie_consent',v);}catch(e){} if(v==='granted'&&window.fbq)fbq('consent','grant'); bar.remove();}
