@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TSC Athlete Blueprint | 6-week mind + body plan</title>
-<meta name="description" content="A 6-week mind and body plan built around your athlete's age, sport and main challenge. $79, one payment.">
+<meta name="description" content="A 6-week mind and body plan built around your athlete's age, sport and main challenge, plus a bonus Parent Guide. $79, one payment.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,9 @@
 .how b{font-family:'Fraunces',serif;font-weight:500;font-size:20px;color:var(--green);display:block;margin-bottom:4px}
 .how span{font-size:15.5px;color:#5b6660}
 @media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+.what{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;font-weight:600;color:var(--green);margin:14px 0 0}
+.what span{background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.what em{font-style:normal;background:var(--brass);color:var(--white);border-radius:99px;padding:6px 12px}
 .after{display:none;background:var(--green);color:var(--cream);border-radius:20px;padding:24px;margin-bottom:30px}
 .after h3{font-size:24px;margin-bottom:8px}.after p{color:rgba(247,243,234,.8);margin-bottom:16px}
 </style>
@@ -44,16 +47,17 @@
 <header class="hero2"><div class="lang"><a href="?lang=en" data-l="en">EN</a><a href="?lang=es" data-l="es">ES</a></div><div class="container narrow">
 <span class="fbadge" data-t="badge">Founding families</span>
 <h1 data-t="h1">A 6-week plan built for <em>your</em> athlete.</h1>
-<p data-t="sub">Mind and body together. Made around their age, their sport and what holds them back most.</p>
+<p data-t="sub">Mind and body together. Made around their age, their sport and what holds them back most. Plus a bonus guide for you, the parent.</p>
 </div></header>
 <main class="container narrow" style="padding:0 16px 60px">
 <div class="buy">
   <div class="p">$79<small data-t="once">one payment · no subscription</small></div>
+  <div class="what"><span data-t="w1">The plan for your athlete</span>+<em data-t="w2">Bonus: Parent Guide</em></div>
   <ul>
     <li data-t="i1">Daily 5-minute mental routine for their main challenge (nerves, mistakes, confidence or motivation)</li>
     <li data-t="i2">2-3 physical sessions a week, set for their age (8-11, 12-14 or 15-18)</li>
     <li data-t="i3">A focus block for speed, strength or endurance</li>
-    <li data-t="i4">Parent guide: what to say in the 7 hardest moments</li>
+    <li data-t="i4"><strong>Bonus, a separate Parent Guide for you:</strong> what to say in the 7 hardest moments, and one question to ask every week</li>
     <li data-t="i5">Week-3 check-in: a coach reviews progress and adjusts the plan</li>
     <li data-t="i6"><strong>The $79 is credited in full</strong> if you move on to a monthly coaching pack</li>
   </ul>
@@ -62,14 +66,14 @@
 </div>
 <div class="after" id="after">
   <h3 data-t="a_h">Paid? One last step.</h3>
-  <p data-t="a_p">Answer 6 quick questions about your athlete. Your personalised plan arrives by email within 24 hours.</p>
+  <p data-t="a_p">Answer 6 quick questions about your athlete. Their personalised plan and your Parent Guide arrive by email within 24 hours.</p>
   <a class="btn" id="start" href="/blueprint-start.html" data-t="a_btn">Build my plan</a>
 </div>
 <h2 style="font-size:28px;margin:6px 0 14px" data-t="how_h">How it works</h2>
 <div class="how">
   <div><b data-t="h1t">1. Pay</b><span data-t="h1d">$79, once.</span></div>
   <div><b data-t="h2t">2. Tell us about them</b><span data-t="h2d">6 questions: age, sport, main challenge, physical priority.</span></div>
-  <div><b data-t="h3t">3. Get the plan</b><span data-t="h3d">Your personalised PDF by email within 24 hours.</span></div>
+  <div><b data-t="h3t">3. Get the plan</b><span data-t="h3d">Two PDFs by email within 24 hours: your athlete's plan and the bonus Parent Guide.</span></div>
 </div>
 <p style="font-size:14px;color:#5b6660" data-t="disc">General performance coaching, not medical or psychological treatment. If your athlete has pain or an injury, check with a professional before the physical part.</p>
 <p style="font-size:15px;margin-top:16px"><span data-t="q">Questions?</span> <a href="mailto:info@tscacademyofficial.com">info@tscacademyofficial.com</a></p>
@@ -80,14 +84,14 @@
 </div></footer>
 <script>
 (function(){
-var T={badge:"Familias fundadoras",h1:"Un plan de 6 semanas hecho para <em>tu</em> hijo/a.",sub:"Mente y cuerpo juntos. Según su edad, su deporte y lo que más le frena.",
-once:"un solo pago · sin suscripción",i1:"Rutina mental diaria de 5 minutos para lo que más le cuesta (nervios, errores, confianza o motivación)",
+var T={badge:"Familias fundadoras",h1:"Un plan de 6 semanas hecho para <em>tu</em> hijo/a.",sub:"Mente y cuerpo juntos. Según su edad, su deporte y lo que más le frena. Y de regalo, una guía para ti.",
+once:"un solo pago · sin suscripción",w1:"El plan para tu hijo/a",w2:"Bonus: Guía para padres",i1:"Rutina mental diaria de 5 minutos para lo que más le cuesta (nervios, errores, confianza o motivación)",
 i2:"2-3 sesiones físicas por semana, adaptadas a su edad (8-11, 12-14 o 15-18)",i3:"Un bloque de foco: velocidad, fuerza o resistencia",
-i4:"Guía para padres: qué decir en los 7 momentos más difíciles",i5:"Revisión en la semana 3: un coach mira su progreso y ajusta el plan",i6:"<strong>Te descontamos los $79</strong> si después pasas a un pack mensual de seguimiento",
+i4:"<strong>Bonus, una Guía para padres aparte, para ti:</strong> qué decir en los 7 momentos más difíciles y una pregunta para cada semana",i5:"Revisión en la semana 3: un coach mira su progreso y ajusta el plan",i6:"<strong>Te descontamos los $79</strong> si después pasas a un pack mensual de seguimiento",
 btn:"Quiero el Blueprint · $79",fine:"Pago seguro con tarjeta o transferencia a través de Wise. Las familias fundadoras reciben también los vídeos de ejercicios y los audios guiados en cuanto salgan, sin coste extra.",
-a_h:"¿Ya has pagado? Último paso.",a_p:"Responde 6 preguntas rápidas sobre tu hijo/a. Su plan personalizado te llega por email en menos de 24 horas.",a_btn:"Crear su plan",
+a_h:"¿Ya has pagado? Último paso.",a_p:"Responde 6 preguntas rápidas sobre tu hijo/a. Su plan personalizado y tu Guía para padres te llegan por email en menos de 24 horas.",a_btn:"Crear su plan",
 how_h:"Cómo funciona",h1t:"1. Pagas",h1d:"$79, una vez.",h2t:"2. Nos cuentas",h2d:"6 preguntas: edad, deporte, lo que más le frena y prioridad física.",
-h3t:"3. Recibes el plan",h3d:"Tu PDF personalizado por email en menos de 24 horas.",
+h3t:"3. Recibes el plan",h3d:"Dos PDF por email en menos de 24 horas: el plan de tu hijo/a y la Guía para padres de regalo.",
 disc:"Es entrenamiento de rendimiento, no un tratamiento médico ni psicológico. Si tu hijo/a tiene dolor o una lesión, consulta con un profesional antes de la parte física.",q:"¿Dudas?"};
 var q=new URLSearchParams(location.search),lang=q.get('lang')==='es'?'es':'en';document.documentElement.lang=lang;
 document.querySelectorAll('.lang a').forEach(function(a){a.classList.toggle('on',a.dataset.l===lang);});
