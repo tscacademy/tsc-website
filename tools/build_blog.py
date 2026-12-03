@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from articles import ARTICLES
 
 SITE = "https://tscacademyofficial.com"
-BOOK = "/assessment.html"
+BOOK = "/ready.html"
 ARTS = sorted(ARTICLES, key=lambda a: a["date"], reverse=True)
 
 HEAD = """<!DOCTYPE html>
@@ -35,7 +35,7 @@ HEAD = """<!DOCTYPE html>
 <nav class="nav"><div class="container">
 <a class="logo" href="/">TSC<span>Academy</span></a>
 <div class="nav-links"><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#team">Team</a><a href="/blog/">Blog</a></div>
-<a class="btn" data-book href="{book}">Book the Assessment</a>
+<a class="btn" data-book href="{book}">Join TSC Ready</a>
 </div></nav>
 """
 
@@ -43,7 +43,7 @@ FOOT = """<footer><div class="container">
 <div>© TSC Academy · Part of The Sport Class · Prices in USD</div>
 <div class="links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/toolkit.html">Free toolkit</a><a href="https://www.instagram.com/tscacademyofficial/" target="_blank" rel="noopener">Instagram</a><a href="/privacy.html">Privacy</a></div>
 </div></footer>
-<div class="sticky"><a class="btn" data-book href="{book}">Book the Assessment · $125</a></div>
+<div class="sticky"><a class="btn" data-book href="{book}">TSC Ready · from $125</a></div>
 </body>
 </html>
 """
@@ -111,8 +111,8 @@ for a in ARTS:
 {md(a['body'])}
 <div class="cta-box">
 <h3>Want a plan built for your athlete?</h3>
-<p>The TSC Athlete Assessment looks at body and mind in one video session. You get a written roadmap in 72 hours. $125, credited in full if you continue.</p>
-<div class="row"><a class="btn" data-book href="{BOOK}">Book the Assessment</a><a class="btn ghost" href="/toolkit.html">Free Parent Toolkit</a></div>
+<p>TSC Ready is a 6-week mind and body program built around your athlete's age, sport and main challenge, with a guide for you, the parent. Next group starts January 11. From $125.</p>
+<div class="row"><a class="btn" data-book href="{BOOK}">See TSC Ready</a><a class="btn ghost" href="/toolkit.html">Free Parent Toolkit</a></div>
 </div>
 <p class="disclaimer">This article is general information for parents and coaches. It is not medical or psychological advice. For pain, injury or mental health concerns, talk to a qualified professional.</p>
 </main>
@@ -159,12 +159,14 @@ else:
 open("index.html", "w").write(h)
 
 # sitemap
-urls = [("/", "1.0"), ("/blog/", "0.8"), ("/assessment.html", "0.9"), ("/es/", "0.9"), ("/es/assessment.html", "0.8"), ("/toolkit.html", "0.7"), ("/warmup.html", "0.6")] + [(f"/blog/{a['slug']}.html", "0.7") for a in ARTS]
+urls = [("/", "1.0"), ("/blog/", "0.8"), ("/ready.html", "0.9"), ("/es/", "0.9"), ("/toolkit.html", "0.7"), ("/warmup.html", "0.6")] + [(f"/blog/{a['slug']}.html", "0.7") for a in ARTS]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 sm += "".join(f"  <url><loc>{SITE}{u}</loc><priority>{p}</priority></url>\n" for u, p in urls) + "</urlset>\n"
 open("sitemap.xml", "w").write(sm)
 print(f"built {len(ARTS)} articles")
 
-# Spanish pages are generated from the English ones (keeps the home blog cards in sync)
-import subprocess, sys as _sys
-subprocess.run([_sys.executable, "tools/make_es.py"], check=True)
+# Spanish home: es/index.html is edited by hand now; only its blog cards are synced here
+e = open("es/index.html").read()
+if "<!--/POSTS-->" in e:
+    e = re.sub(r"<!--POSTS-->.*?<!--/POSTS-->", block, e, flags=re.S)
+    open("es/index.html", "w").write(e)

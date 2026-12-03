@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Athlete Blueprint · TSC Academy</title>
+<title>Build your TSC Ready plan · TSC Academy</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,14 +39,15 @@ input[type=text],input[type=email],input[type=number],select{width:100%;padding:
 <body>
 <header class="top">
 <div class="lang"><a href="?lang=en" data-l="en">EN</a><a href="?lang=es" data-l="es">ES</a></div>
-<div class="eyebrow">TSC Athlete Blueprint</div>
+<div class="eyebrow" id="eb">TSC Ready</div>
 <h1 data-t="h1">Let's build <em>your athlete's</em> plan</h1>
 <p data-t="sub">6 quick questions. Your personalised 6-week plan arrives by email within 24 hours.</p>
 </header>
 <div class="wrap">
-<form id="f" name="blueprint-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-<input type="hidden" name="form-name" value="blueprint-intake">
+<form id="f" name="ready-intake" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="ready-intake">
 <input type="hidden" name="lang" id="lang">
+<input type="hidden" name="tier" id="tier">
 <p hidden><label>Leave empty <input name="bot-field"></label></p>
 
 <fieldset><legend data-t="q1">1. About your athlete</legend>
@@ -55,6 +56,7 @@ input[type=text],input[type=email],input[type=number],select{width:100%;padding:
 <div class="field"><input type="number" name="age" required min="8" max="18" data-ph="ph_age" placeholder="Age (8-18)"></div>
 </div>
 <div class="field"><input type="email" name="email" required data-ph="ph_email" placeholder="Your email (we send the plan here)"></div>
+<div class="field" id="wa" hidden><input type="text" name="whatsapp" data-ph="ph_wa" placeholder="Parent's WhatsApp with country code (Ready Pro feedback)"></div>
 </fieldset>
 
 <fieldset><legend data-t="q2">2. Sport</legend>
@@ -94,7 +96,7 @@ input[type=text],input[type=email],input[type=number],select{width:100%;padding:
 </div>
 <script>
 const T={h1:"Creemos el plan de <em>tu hijo/a</em>",sub:"6 preguntas rápidas. Tu plan personalizado de 6 semanas te llega por email en menos de 24 horas.",
-q1:"1. Sobre tu hijo/a",ph_name:"Nombre del atleta",ph_age:"Edad (8-18)",ph_email:"Tu email (aquí te mandamos el plan)",
+q1:"1. Sobre tu hijo/a",ph_name:"Nombre del atleta",ph_age:"Edad (8-18)",ph_email:"Tu email (aquí te mandamos el plan)",ph_wa:"WhatsApp del padre o la madre, con prefijo (feedback de Ready Pro)",ok_pro:"Nuestros coaches están preparando el plan. Te llega por email en menos de 24 horas y te escribimos por WhatsApp para agendar la llamada de arranque.",
 q2:"2. Deporte",s_t:"Tenis",s_s:"Fútbol",s_o:"Otro deporte",
 q3:"3. ¿Qué es lo que más le frena al competir?",t_n:"Los nervios antes o durante los momentos importantes",t_m:"Un error le lleva a otro (frustración, enfado)",t_c:"Poca confianza, juega a no fallar",t_p:"Motivación o presión (ya no disfruta como antes)",
 q4:"4. Prioridad física",f_s:"Velocidad y explosividad",f_f:"Fuerza y un cuerpo más resistente",f_e:"Resistencia y recuperación",
@@ -104,6 +106,8 @@ btn:"Crear mi plan",note:"El plan es entrenamiento de rendimiento, no un tratami
 ok_h:"¡Recibido!",ok_p:"Nuestros coaches están preparando el plan. Te llega por email en menos de 24 horas. Si no lo ves, mira en Promociones o Spam."};
 const q=new URLSearchParams(location.search);const lang=q.get('lang')==='es'?'es':'en';
 document.documentElement.lang=lang;document.getElementById('lang').value=lang;
+const tier=q.get('tier')==='pro'?'pro':'ready';document.getElementById('tier').value=tier;
+if(tier==='pro'){document.getElementById('eb').textContent='TSC Ready Pro';const w=document.getElementById('wa');w.hidden=false;w.querySelector('input').required=true;const o=document.querySelector('[data-t=ok_p]');o.dataset.t='ok_pro';o.textContent="Our coaches are building the plan. It arrives in your inbox within 24 hours, and we'll message you on WhatsApp to book the kick-off call.";}
 document.querySelectorAll('.lang a').forEach(a=>{a.classList.toggle('on',a.dataset.l===lang);const u=new URLSearchParams(location.search);u.set('lang',a.dataset.l);a.href='?'+u.toString();});
 if(lang==='es'){document.querySelectorAll('[data-t]').forEach(el=>{if(T[el.dataset.t])el.innerHTML=T[el.dataset.t];});
  document.querySelectorAll('[data-ph]').forEach(el=>{if(T[el.dataset.ph])el.placeholder=T[el.dataset.ph];});}

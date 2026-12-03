@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blueprint videos and audios | TSC Academy</title>
+<title>TSC Ready videos and audios | TSC Academy</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,11 +24,11 @@
 <nav class="nav"><div class="container"><a class="logo" href="/">TSC<span>Academy</span></a></div></nav>
 <main class="container narrow" style="padding:0 16px 60px">
 <div class="mbox">
-  <span class="eyebrow" id="kind">TSC Athlete Blueprint</span>
+  <span class="eyebrow" id="kind">TSC Ready</span>
   <h1 id="title">Video</h1>
   <div class="player" id="player"></div>
   <div id="pending"><span class="soon" id="soon">Coming soon</span>
-  <p id="msg">We're recording this one now. As a Blueprint family you'll get an email as soon as it's live, and this same QR code will play it.</p></div>
+  <p id="msg">We're recording this one now. As a TSC Ready family you'll get an email as soon as it's live, and this same QR code will play it.</p></div>
   <p id="back">In the meantime, follow the written instructions in your plan: they're all you need to do the exercise safely.</p>
   <p style="font-size:14px"><span id="sign">The TSC Academy team</span> · <a href="mailto:info@tscacademyofficial.com">info@tscacademyofficial.com</a></p>
 </div>
@@ -53,12 +53,12 @@ var M={
 var q=new URLSearchParams(location.search),lang=q.get('lang')==='es'?'es':'en',id=(q.get('m')||'').toLowerCase(),it=M[id];
 document.documentElement.lang=lang;
 var isV=id.charAt(0)==='v',n=id.slice(1);
-var T={es:{v:"Vídeo",a:"Audio guiado",soon:"Muy pronto",msgv:"Lo estamos grabando. Como familia del Blueprint te avisamos por email en cuanto esté publicado, y este mismo código QR lo reproducirá.",
- msga:"Lo estamos grabando. Como familia del Blueprint te avisamos por email en cuanto esté publicado, y este mismo código QR lo reproducirá.",
- back:"Mientras tanto, sigue las instrucciones escritas de tu plan: con ellas tienes todo lo necesario.",none:"Vídeos y audios del Blueprint"},
- en:{v:"Video",a:"Guided audio",soon:"Coming soon",msgv:"We're recording this one now. As a Blueprint family you'll get an email as soon as it's live, and this same QR code will play it.",
- msga:"We're recording this one now. As a Blueprint family you'll get an email as soon as it's live, and this same QR code will play it.",
- back:"In the meantime, follow the written instructions in your plan: they're all you need.",none:"Blueprint videos and audios"}}[lang];
+var T={es:{v:"Vídeo",a:"Audio guiado",soon:"Muy pronto",msgv:"Lo estamos grabando. Como familia de TSC Ready te avisamos por email en cuanto esté publicado, y este mismo código QR lo reproducirá.",
+ msga:"Lo estamos grabando. Como familia de TSC Ready te avisamos por email en cuanto esté publicado, y este mismo código QR lo reproducirá.",
+ back:"Mientras tanto, sigue las instrucciones escritas de tu plan: con ellas tienes todo lo necesario.",none:"Vídeos y audios de TSC Ready"},
+ en:{v:"Video",a:"Guided audio",soon:"Coming soon",msgv:"We're recording this one now. As a TSC Ready family you'll get an email as soon as it's live, and this same QR code will play it.",
+ msga:"We're recording this one now. As a TSC Ready family you'll get an email as soon as it's live, and this same QR code will play it.",
+ back:"In the meantime, follow the written instructions in your plan: they're all you need.",none:"TSC Ready videos and audios"}}[lang];
 document.getElementById('soon').textContent=T.soon;if(lang==='es')document.getElementById('sign').textContent='El equipo de TSC Academy';document.getElementById('back').textContent=T.back;
 if(!it){document.getElementById('title').textContent=T.none;document.getElementById('msg').textContent=T.msgv;return;}
 document.getElementById('kind').textContent=(isV?T.v:T.a)+' '+n;
