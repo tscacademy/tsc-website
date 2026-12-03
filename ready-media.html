@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSC Ready videos and audios | TSC Academy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.mbox{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:28px 22px;margin:40px 0;box-shadow:var(--shadow)}
+.mbox .eyebrow{display:block;margin-bottom:8px}
+.mbox h1{font-size:clamp(28px,6vw,40px);color:var(--green);line-height:1.1;margin-bottom:12px}
+.mbox p{color:var(--muted);font-size:16px;margin-bottom:12px}
+.soon{display:inline-block;background:var(--cream-deep);color:var(--green);font-weight:600;font-size:13px;border-radius:99px;padding:6px 12px;margin-bottom:16px}
+.player{margin:8px 0 16px}.player iframe,.player video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}
+.player audio{width:100%}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="container"><a class="logo" href="/">TSC<span>Academy</span></a></div></nav>
+<main class="container narrow" style="padding:0 16px 60px">
+<div class="mbox">
+  <span class="eyebrow" id="kind">TSC Ready</span>
+  <h1 id="title">Video</h1>
+  <div class="player" id="player"></div>
+  <div id="pending"><span class="soon" id="soon">Coming soon</span>
+  <p id="msg">We're recording this one now. As a TSC Ready family you'll get an email as soon as it's live, and this same QR code will play it.</p></div>
+  <p id="back">In the meantime, follow the written instructions in your plan: they're all you need to do the exercise safely.</p>
+  <p style="font-size:14px"><span id="sign">The TSC Academy team</span> · <a href="mailto:info@tscacademyofficial.com">info@tscacademyofficial.com</a></p>
+</div>
+</main>
+<script>
+(function(){
+// Add a "src" to an item when it is published: a YouTube/Vimeo embed URL for videos (type "embed"),
+// or an mp3 URL for audios (type "audio"). Until then the page shows "coming soon".
+var M={
+ v1:{es:"Calentamiento completo",en:"Full warm-up"},v2:{es:"Sentadilla",en:"Squat"},v3:{es:"Sentadilla búlgara",en:"Bulgarian split squat"},
+ v4:{es:"Puente de glúteo y curl de isquios",en:"Glute bridge and hamstring curl"},v5:{es:"Nordic",en:"Nordic"},v6:{es:"Plancha lateral",en:"Side plank"},
+ v7:{es:"Plancha Copenhagen",en:"Copenhagen plank"},v8:{es:"Peso muerto a 1 pierna",en:"Single-leg RDL"},v9:{es:"Aterrizajes",en:"Landings"},
+ v10:{es:"Arrancada de 10 m",en:"10 m start"},v11:{es:"Cambio de dirección 5-0-5",en:"5-0-5 change of direction"},v12:{es:"Cómo hacer los tests",en:"How to do the tests"},
+ v13:{es:"Saltos con contramovimiento",en:"Countermovement jumps"},v14:{es:"Saltos laterales a 1 pierna",en:"Single-leg lateral bounds"},
+ v15:{es:"Lanzamiento de balón medicinal",en:"Medicine ball throws"},v16:{es:"Intervalos 15/15",en:"15/15 intervals"},v17:{es:"Rutina de recuperación",en:"Recovery routine"},
+ a1:{es:"Bienvenida: cómo funciona la mente bajo presión",en:"Welcome: how the mind works under pressure"},
+ a2:{es:"Respiración 4-6 guiada",en:"Guided 4-6 breathing"},a3:{es:"Escribir tus 2 frases clave",en:"Writing your 2 key phrases"},
+ a4:{es:"Tu rutina de 3 pasos",en:"Your 3-step routine"},a5:{es:"Reset tras el error",en:"Reset after a mistake"},
+ a6:{es:"Visualización del momento difícil",en:"Visualisation of the tough moment"},a7:{es:"Visualización de la mañana del partido",en:"Game-morning visualisation"},
+ a8:{es:"Cierre: tu plan de competición",en:"Wrap-up: your competition plan"}
+};
+var q=new URLSearchParams(location.search),lang=q.get('lang')==='es'?'es':'en',id=(q.get('m')||'').toLowerCase(),it=M[id];
+document.documentElement.lang=lang;
+var isV=id.charAt(0)==='v',n=id.slice(1);
+var T={es:{v:"Vídeo",a:"Audio guiado",soon:"Muy pronto",msgv:"Lo estamos grabando. Como familia de TSC Ready te avisamos por email en cuanto esté publicado, y este mismo código QR lo reproducirá.",
+ msga:"Lo estamos grabando. Como familia de TSC Ready te avisamos por email en cuanto esté publicado, y este mismo código QR lo reproducirá.",
+ back:"Mientras tanto, sigue las instrucciones escritas de tu plan: con ellas tienes todo lo necesario.",none:"Vídeos y audios de TSC Ready"},
+ en:{v:"Video",a:"Guided audio",soon:"Coming soon",msgv:"We're recording this one now. As a TSC Ready family you'll get an email as soon as it's live, and this same QR code will play it.",
+ msga:"We're recording this one now. As a TSC Ready family you'll get an email as soon as it's live, and this same QR code will play it.",
+ back:"In the meantime, follow the written instructions in your plan: they're all you need.",none:"TSC Ready videos and audios"}}[lang];
+document.getElementById('soon').textContent=T.soon;if(lang==='es')document.getElementById('sign').textContent='El equipo de TSC Academy';document.getElementById('back').textContent=T.back;
+if(!it){document.getElementById('title').textContent=T.none;document.getElementById('msg').textContent=T.msgv;return;}
+document.getElementById('kind').textContent=(isV?T.v:T.a)+' '+n;
+document.getElementById('title').textContent=it[lang];
+document.title=it[lang]+' | TSC Academy';
+document.getElementById('msg').textContent=isV?T.msgv:T.msga;
+if(it.src){var p=document.getElementById('player');
+ if(isV){var f=document.createElement('iframe');f.src=it.src;f.allow='fullscreen; picture-in-picture';p.appendChild(f);}
+ else{var a=document.createElement('audio');a.controls=true;a.src=it.src;p.appendChild(a);}
+ document.getElementById('pending').style.display='none';document.getElementById('back').style.display='none';}
+})();
+</script>
+</body>
+</html>

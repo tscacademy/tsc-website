@@ -1,0 +1,9 @@
+# TSC Ready replaced the Athlete Blueprint and the Athlete Assessment (3 Dec 2026)
+/blueprint.html        /ready.html          301
+/blueprint             /ready.html          301
+/blueprint-start.html  /ready-start.html    301
+/blueprint-media.html  /ready-media.html    301
+/assessment.html       /ready.html          301
+/assessment            /ready.html          301
+/es/assessment.html    /ready.html?lang=es  301
+/es/assessment         /ready.html?lang=es  301
