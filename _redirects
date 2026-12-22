@@ -7,3 +7,10 @@
 /assessment            /ready.html          301
 /es/assessment.html    /ready.html?lang=es  301
 /es/assessment         /ready.html?lang=es  301
+
+# Social bio links: same home page, own path so Cloudflare Web Analytics can tell sources apart (22 Dec 2026)
+/ig      /index.html     200
+/tt      /index.html     200
+/li      /index.html     200
+/ig-es   /es/index.html  200
+/tt-es   /es/index.html  200
