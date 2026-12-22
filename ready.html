@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TSC Ready | 6-week mind + body program for young athletes</title>
-<meta name="description" content="TSC Ready: a 6-week mind and body program built around your athlete's age, sport and main challenge, plus a bonus Parent Guide. Ready $125, start any day. Ready Pro $450, group starts January 11.">
+<meta name="description" content="TSC Ready: a 6-week mind and body program built around your athlete's age, sport and main challenge, plus a bonus Parent Guide. Ready $125, start any day. Ready Pro $590, group starts January 11.">
 <link rel="canonical" href="https://tscacademyofficial.com/ready.html">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +85,7 @@
   <span class="seats" data-t="seats">10 spots · group starts Jan 11</span>
   <h2>Ready Pro</h2>
   <div class="for" data-t="p_for">The same plan, with a coach watching every week.</div>
-  <div class="p"><span class="was">$590</span>$450<small data-t="once2">founding price · January group</small></div>
+  <div class="p"><span class="was">$790</span>$590<small data-t="once2">founding price · January group</small></div>
   <ul>
     <li data-t="p1">Everything in Ready</li>
     <li data-t="p2">Video analysis of their day-1 tests, and the plan adjusted to what we see</li>
@@ -93,7 +93,7 @@
     <li data-t="p4">Two 30-minute calls with a Physical Performance Coach: kick-off and week 3</li>
     <li data-t="p5">Week-6 retest analysed by us, with a before-and-after report</li>
   </ul>
-  <a class="btn pay" data-tier="pro" href="https://wise.com/pay/r/wr535ZBDG1juB7c" target="_blank" rel="noopener" data-t="p_btn">Get Ready Pro · $450</a>
+  <a class="btn pay" data-tier="pro" href="https://wise.com/pay/r/wr535ZBDG1juB7c" target="_blank" rel="noopener" data-t="p_btn">Get Ready Pro · $590</a>
 </div>
 </div>
 <p class="fine" style="font-size:13px;color:#5b6660;text-align:center;margin:-18px 0 30px" data-t="fine">Ready: secure card payment through Stripe (card, Apple Pay, Google Pay). Ready Pro: payment through Wise (bank transfer or Wise account). Prices in USD. Full refund if you cancel before your personalized plan is sent (Ready Pro: before the group starts). Once the plan is sent, payments are non-refundable.</p>
@@ -139,7 +139,7 @@ r3:"<strong>Bonus: una Guía para padres aparte</strong> con qué decir cada sem
 r5:"Revisión en la semana 3: mandas 3 números y un vídeo, y un coach te responde por nota de voz",r6:"Tests del día 1 y de la semana 6 para ver el cambio",r_btn:"Quiero Ready · $125",
 seats:"10 plazas · grupo el 11 de enero",p_for:"El mismo plan, con un coach mirando cada semana.",once2:"precio fundador · grupo de enero",
 p1:"Todo lo de Ready",p2:"Análisis en vídeo de sus tests del día 1, con el plan ajustado a lo que vemos",p3:"Feedback semanal en vídeo por WhatsApp, siempre a través de los padres",
-p4:"Dos llamadas de 30 minutos con un Physical Performance Coach: arranque y semana 3",p5:"Retest de la semana 6 analizado por nosotros, con informe de antes y después",p_btn:"Quiero Ready Pro · $450",
+p4:"Dos llamadas de 30 minutos con un Physical Performance Coach: arranque y semana 3",p5:"Retest de la semana 6 analizado por nosotros, con informe de antes y después",p_btn:"Quiero Ready Pro · $590",
 fine:"Ready: pago seguro con tarjeta a través de Stripe (tarjeta, Apple Pay, Google Pay). Ready Pro: pago a través de Wise (transferencia bancaria o cuenta Wise). Precios en USD. Te devolvemos el 100% si cancelas antes de recibir el plan personalizado (Ready Pro: antes de que empiece el grupo). Una vez enviado el plan, no hay devolución.",
 a_h:"Ya has pagado? Último paso.",a_p:"Responde 6 preguntas rápidas sobre tu hijo/a. Su plan personalizado y tu Guía para padres te llegan por email en menos de 24 horas.",a_btn:"Crear su plan",
 how_h:"Cómo funciona",h1t:"1. Te apuntas",h1d:"Eliges Ready o Ready Pro y pagas una vez.",h2t:"2. Nos cuentas",h2d:"6 preguntas: edad, deporte, lo que más le frena y prioridad física. El plan llega en menos de 24 horas.",
@@ -153,7 +153,7 @@ document.querySelectorAll('[data-ph]').forEach(function(el){if(T[el.dataset.ph])
 document.getElementById('wl').value=lang;
 var tier=q.get('tier')==='pro'?'pro':'ready';
 function show(t){tier=t||tier;var a=document.getElementById('after');document.getElementById('start').href='/ready-start.html?lang='+lang+'&tier='+tier;a.style.display='block';}
-document.querySelectorAll('.pay').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.tier;window.fbq&&fbq('track','InitiateCheckout',{value:t==='pro'?450:125,currency:'USD',content_name:'TSC Ready '+t});setTimeout(function(){show(t);},1500);});});
+document.querySelectorAll('.pay').forEach(function(b){b.addEventListener('click',function(){var t=b.dataset.tier;window.fbq&&fbq('track','InitiateCheckout',{value:t==='pro'?590:125,currency:'USD',content_name:'TSC Ready '+t});setTimeout(function(){show(t);},1500);});});
 if(q.get('paid')==='1')show();
 var wf=document.getElementById('wf');wf.addEventListener('submit',function(e){e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(wf)).toString()}).then(function(){wf.style.display='none';document.getElementById('wok').style.display='block';window.fbq&&fbq('track','Lead',{content_name:'ready-waitlist'});});});
 })();
