@@ -115,5 +115,6 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
  const body=new URLSearchParams(new FormData(f)).toString();
  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body}).finally(function(){f.style.display='none';document.getElementById('done').style.display='block';window.scrollTo(0,0);});});
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd3c12336dc0434588e649b72fe41444"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

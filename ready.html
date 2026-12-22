@@ -158,5 +158,6 @@ if(q.get('paid')==='1')show();
 var wf=document.getElementById('wf');wf.addEventListener('submit',function(e){e.preventDefault();fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(wf)).toString()}).then(function(){wf.style.display='none';document.getElementById('wok').style.display='block';window.fbq&&fbq('track','Lead',{content_name:'ready-waitlist'});});});
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bd3c12336dc0434588e649b72fe41444"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
