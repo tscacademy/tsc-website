@@ -26,8 +26,10 @@ form,.done{background:var(--white);border:1px solid var(--line);border-radius:18
 fieldset{border:0;margin-bottom:22px;min-width:0}
 legend,label.q{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.row{grid-template-columns:1fr}}
-input[type=text],input[type=email],input[type=number],select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:var(--cream);color:var(--ink)}
+input[type=text],input[type=email],input[type=number],select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:var(--cream);color:var(--ink)}
 .field{margin-bottom:12px}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+.hint{font-size:13px;color:rgba(40,36,29,.65);margin:-4px 0 10px}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--cream)}
 .opt input{margin-top:4px;accent-color:var(--green)}
 .opt:has(input:checked){border-color:var(--green);background:#eef1ea}
@@ -89,6 +91,11 @@ input[type=text],input[type=email],input[type=number],select{width:100%;padding:
 <label class="opt"><input type="checkbox" name="advanced" value="yes"><span data-t="adv">15-18 only: they already do strength training 2+ days a week</span></label>
 </fieldset>
 
+<fieldset><legend data-t="q7">Tell us about them, in your own words (optional)</legend>
+<p class="hint" data-t="q7h">When do they get stuck, what have you already tried, what would you like to see change in 6 weeks? The more you tell us, the better we can fit the plan.</p>
+<textarea name="parent_notes" maxlength="3000" data-ph="ph_notes" placeholder="Example: in tight matches he starts rushing and gets angry after the first mistake..."></textarea>
+</fieldset>
+
 <button class="btn" type="submit" data-t="btn">Create my plan</button>
 <p class="note" data-t="note">The plan is general performance coaching, not medical or psychological treatment.</p>
 </form>
@@ -102,6 +109,7 @@ q3:"3. Qué es lo que más le frena al competir?",t_n:"Los nervios antes o duran
 q4:"4. Prioridad física",f_s:"Velocidad y explosividad",f_f:"Fuerza y un cuerpo más resistente",f_e:"Resistencia y recuperación",
 q5:"5. Sesiones extra por semana (35-40 min, además de los entrenos del club)",d2:"2 días",d3:"3 días",
 q6:"6. Algo que debamos saber?",g:"Está creciendo rápido ahora mismo",p:"Tiene dolor o una lesión",adv:"Solo 15-18: ya hace fuerza 2 o más días por semana",
+q7:"Cuéntanos sobre tu hijo/a, con tus palabras (opcional)",q7h:"En qué momentos se bloquea, qué habéis probado ya, qué te gustaría ver cambiar en 6 semanas. Cuanto más nos cuentes, mejor ajustamos el plan.",ph_notes:"Ejemplo: en los partidos igualados empieza a precipitarse y se enfada después del primer error...",
 btn:"Crear mi plan",note:"El plan es entrenamiento de rendimiento, no un tratamiento médico ni psicológico.",
 ok_h:"Recibido!",ok_p:"Nuestros coaches están preparando el plan. Te llega por email en menos de 24 horas. Si no lo ves, mira en Promociones o Spam."};
 const q=new URLSearchParams(location.search);const lang=q.get('lang')==='es'?'es':'en';
