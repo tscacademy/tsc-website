@@ -44,7 +44,7 @@ FOOT = """<footer><div class="container">
 <div class="links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/toolkit.html">Free toolkit</a><a href="https://www.instagram.com/tscacademyofficial/" target="_blank" rel="noopener">Instagram</a><a href="/privacy.html">Privacy</a></div>
 </div></footer>
 <div class="sticky"><a class="btn" data-book href="{book}">TSC Ready · $125</a></div>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "bd3c12336dc0434588e649b72fe41444"}}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "cda1a2738c7f46dfa3a44652abac4305"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 """
